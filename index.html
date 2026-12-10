@@ -557,63 +557,120 @@
             transform: scale(1.03);
         }
 
-        /* Hospital Stage Slider */
+        /* Hospital Stage Slider (Full Uncropped Images + Interactive Gallery Strip) */
         .hc-stage-slider {
             position: relative;
-            height: 19rem;
+            height: 20rem;
             overflow: hidden;
-            background-color: #081B2E;
+            background: radial-gradient(ellipse at center, #0E2642 0%, #061321 100%);
             touch-action: pan-y;
         }
-        @media (min-width: 768px) { .hc-stage-slider { height: 24rem; } }
+        @media (min-width: 640px) { .hc-stage-slider { height: 24.5rem; } }
+        @media (min-width: 1024px) { .hc-stage-slider { height: 27rem; } }
         .hc-slide {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            padding: 0.75rem 3.25rem;
+            object-fit: contain;
             opacity: 0;
-            transition: opacity 0.75s ease;
+            pointer-events: none;
+            transition: opacity 0.55s ease;
         }
-        .hc-slide.is-active { opacity: 1; }
+        @media (max-width: 639px) {
+            .hc-slide { padding: 0.5rem 2.65rem; }
+        }
+        .hc-slide.is-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
         .hc-nav {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            z-index: 5;
+            z-index: 6;
             width: 38px;
             height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(6, 19, 33, 0.82);
+            background: rgba(6, 19, 33, 0.88);
             color: #FBF7EB;
-            border: 1px solid rgba(212, 175, 55, 0.55);
-            border-radius: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.72);
+            border-radius: 9999px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
             cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
         }
-        .hc-nav:hover { background: rgba(6, 19, 33, 0.96); }
-        .hc-nav-left { left: 0.85rem; }
-        .hc-nav-right { right: 0.85rem; }
-        .hc-dots {
+        @media (max-width: 639px) {
+            .hc-nav { width: 32px; height: 32px; }
+        }
+        .hc-nav:hover {
+            background: #D4AF37;
+            color: #061321;
+        }
+        .hc-nav-left { left: 0.65rem; }
+        .hc-nav-right { right: 0.65rem; }
+        .hc-photo-counter {
             position: absolute;
-            bottom: 0.9rem;
-            inset-inline: 0;
-            z-index: 5;
-            display: flex;
-            justify-content: center;
-            gap: 0.4rem;
+            top: 0.75rem;
+            z-index: 6;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.28rem 0.72rem;
+            border-radius: 9999px;
+            background: rgba(6, 19, 33, 0.86);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: #E8C975;
+            font-size: 11px;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
         }
-        .hc-dot {
-            width: 22px;
-            height: 3px;
-            border: 0;
-            padding: 0;
-            background: rgba(255, 255, 255, 0.45);
+        .hc-thumb-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.5rem;
+            padding: 0.65rem 0.85rem;
+            background-color: var(--bg-subtle);
+            border-top: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--border-line);
+        }
+        .hc-thumb-btn {
+            position: relative;
+            height: 4.25rem;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #061321;
+            border: 1.5px solid var(--border-line);
             cursor: pointer;
-            transition: background-color 0.3s ease;
+            transition: border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
         }
-        .hc-dot.is-active { background: #D4AF37; }
+        @media (min-width: 640px) { .hc-thumb-btn { height: 5rem; } }
+        .hc-thumb-btn:hover { border-color: var(--border-gold); }
+        .hc-thumb-btn.is-active {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28);
+        }
+        .hc-thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 2px;
+        }
+        .hc-thumb-badge {
+            position: absolute;
+            bottom: 3px;
+            inset-inline-end: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(6, 19, 33, 0.85);
+            color: #E8C975;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
 
         /* FAQ Accordion & Smooth Panels */
         .faq-answer {
@@ -2557,7 +2614,11 @@
                 title: { ar: "مستشفى مورفيلدز للعيون (المقر الرئيسي)", en: "Moorfields Eye Hospital (City Road)" },
                 desc: { ar: "أقدم وأعرق مركز عالمي متخصص في طب وجراحة العيون وزراعة القرنية وجراحات الشبكية المعقدة في لندن، ويضم نخبة كبار استشاريي العيون في المملكة المتحدة.", en: "The world's oldest and foremost specialist eye hospital in London, globally renowned for complex corneal transplantation and vitreoretinal surgery." },
                 subspecialties: { ar: ["زراعة القرنية الجزئية والكلية", "جراحة الشبكية والجسم الزجاجي", "علاج القرنية المخروطية", "أمراض التهاب العنبية والشبكية"], en: ["Partial & Full Corneal Transplant", "Vitreoretinal Microsurgery", "Advanced Keratoconus Care", "Complex Uveitis & Medical Retina"] },
-                imgs: [C("Finsbury moorfields eye hospital 1.jpg"), C("Finsbury moorfields eye hospital 2.jpg")],
+                imgs: [
+                    C("Finsbury moorfields eye hospital 1.jpg"),
+                    C("Moorfields Eye Hospital, City Road - geograph.org.uk - 4156006.jpg"),
+                    C("Moorfields Eye Hospital , clock - geograph.org.uk - 6628239.jpg")
+                ],
                 tag: { ar: "القرنية والشبكية", en: "Cornea & Retina" }
             },
             {
@@ -2568,7 +2629,11 @@
                 title: { ar: "مورفيلدز برايف للعيون (هارلي ستريت)", en: "Moorfields Private Eye Hospital" },
                 desc: { ar: "جناح الرعاية الخاصة لكبار استشاريي مورفيلدز في قلب لندن، يقدّم أحدث جراحات المياه البيضاء والعدسات الدقيقة وصمامات المياه الزرقاء (الجلوكوما) بأجنحة خاصة.", en: "The dedicated private division of Moorfields consultants in central London, offering bespoke cataract lens surgery and micro-invasive glaucoma care." },
                 subspecialties: { ar: ["جراحة المياه البيضاء بالليزر", "زراعة العدسات متعددة البؤر والتوريك", "جراحة الجلوكوما المجهرية (MIGS)", "تجميل الجفون والقنوات الدمعية"], en: ["Laser-Assisted Cataract Surgery", "Multifocal & Toric IOL Implants", "Micro-Invasive Glaucoma (MIGS)", "Oculoplastic & Lacrimal Care"] },
-                imgs: [C("Finsbury moorfields eye hospital 2.jpg"), "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=960&q=80"],
+                imgs: [
+                    C("Shoreditch, Moorfields Eye Hospital, City Road, EC1 - geograph.org.uk - 986491.jpg"),
+                    "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=960&q=85",
+                    "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=960&q=85"
+                ],
                 tag: { ar: "المياه البيضاء والزرقاء", en: "Cataract & Glaucoma" }
             },
             {
@@ -2579,7 +2644,11 @@
                 title: { ar: "مركز ريتشارد ديسموند لطب عيون الأطفال", en: "Richard Desmond Children's Eye Centre" },
                 desc: { ar: "المركز المرجعي الأوروبي الأكبر لطب وجراحة عيون الأطفال، متخصص في علاج الحول، المياه البيضاء والزرقاء الخلقية، وأمراض الشبكية الوراثية لدى الأطفال.", en: "Europe's premier pediatric ophthalmology center specializing in complex strabismus, congenital cataract/glaucoma, and inherited childhood retinal conditions." },
                 subspecialties: { ar: ["جراحة الحول وتقويم عضلات العين", "المياه البيضاء والزرقاء الخلقية", "أمراض الشبكية الوراثية للأطفال", "علاج الكسل البصري المتقدم"], en: ["Complex Strabismus Surgery", "Congenital Cataract & Glaucoma", "Inherited Pediatric Retinal Care", "Specialist Amblyopia Management"] },
-                imgs: [C("Finsbury moorfields eye hospital 1.jpg"), "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=960&q=80"],
+                imgs: [
+                    C("Moorfields Eye Hospital - geograph.org.uk - 3855899.jpg"),
+                    C("Moorfields Eye Hospital - geograph.org.uk - 722872.jpg"),
+                    "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=960&q=85"
+                ],
                 tag: { ar: "طب عيون الأطفال", en: "Pediatric Ophthalmology" }
             },
             {
@@ -2590,7 +2659,11 @@
                 title: { ar: "مجمع هارلي ستريت التخصصي للعيون والليزر", en: "Harley Street Ophthalmic & Laser Suites" },
                 desc: { ar: "عيادات وأجنحة جراحية متطورة في هارلي ستريت لتصحيح الإبصار بالليزر (SMILE / Femto-LASIK)، زراعة العدسات داخل العين (ICL)، والتشخيص البصري فائق الدقة.", en: "State-of-the-art ophthalmic diagnostic and laser suites on Harley Street for SMILE, Femto-LASIK, ICL phakic lenses, and high-definition retinal imaging." },
                 subspecialties: { ar: ["تصحيح الإبصار بتقنية SMILE", "الفيمتو ليزك المخصص للقرنية", "زراعة العدسات داخل العين (ICL)", "التصوير البصري ثلاثي الأبعاد"], en: ["SMILE Laser Vision Correction", "Wavefront-Guided Femto-LASIK", "Implantable Collamer Lenses (ICL)", "3D Anterior & Retinal Diagnostics"] },
-                imgs: ["https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=960&q=80", "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=960&q=80"],
+                imgs: [
+                    C("112a Harley Street in Devonshire Street southside.jpg"),
+                    C("London Women's Clinic Harley Street.jpg"),
+                    "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=960&q=85"
+                ],
                 tag: { ar: "الليزر وتصحيح الإبصار", en: "Laser & Refractive" }
             }
         ];
@@ -3272,10 +3345,9 @@
                         btn.type = 'button';
                         btn.className = 'centers-mobile-dock-card ' + (sel ? 'is-active' : '');
                         btn.innerHTML =
-                            '<div class="relative h-20 w-full bg-[#081B2E] overflow-hidden">' +
-                                '<img src="' + firstImg + '" alt="' + c.title[lang] + '" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src=\'' + fbThumb + '\';">' +
-                                '<div class="absolute inset-0 bg-gradient-to-t from-[#061321]/75 via-transparent to-transparent"></div>' +
-                                '<span class="absolute top-1.5 ltr:left-1.5 rtl:right-1.5 font-en text-[9px] font-bold px-1.5 py-0.5 rounded-sm bg-[#061321]/85 text-[#D4AF37] border border-[#D4AF37]/40">' + c.postcode + '</span>' +
+                            '<div class="relative h-20 w-full bg-[#061321] overflow-hidden">' +
+                                '<img src="' + firstImg + '" alt="' + c.title[lang] + '" class="w-full h-full object-contain p-1" loading="lazy" onerror="this.onerror=null;this.src=\'' + fbThumb + '\';">' +
+                                '<span class="absolute top-1.5 ltr:left-1.5 rtl:right-1.5 font-en text-[9px] font-bold px-1.5 py-0.5 rounded-sm bg-[#061321]/90 text-[#D4AF37] border border-[#D4AF37]/40">' + c.postcode + '</span>' +
                                 '<span class="absolute bottom-1 ltr:right-1.5 rtl:left-1.5 font-serif-en text-xs font-bold text-[#FBF7EB]/90">0' + (i + 1) + '</span>' +
                             '</div>' +
                             '<div class="p-2 space-y-0.5">' +
@@ -3303,9 +3375,9 @@
                         b.type = 'button';
                         b.className = 'centers-desktop-card ' + (sel ? 'is-active' : '');
                         b.innerHTML =
-                            '<div class="relative w-16 h-14 rounded-md overflow-hidden bg-[#081B2E] shrink-0 border border-gold-line">' +
-                                '<img src="' + firstImg + '" alt="' + c.title[lang] + '" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src=\'' + fbThumb + '\';">' +
-                                '<span class="absolute bottom-0.5 inset-x-0.5 text-center font-en text-[8px] font-bold bg-[#061321]/85 text-[#D4AF37] rounded-xs">' + c.postcode + '</span>' +
+                            '<div class="relative w-16 h-14 rounded-md overflow-hidden bg-[#061321] shrink-0 border border-gold-line">' +
+                                '<img src="' + firstImg + '" alt="' + c.title[lang] + '" class="w-full h-full object-contain p-0.5" loading="lazy" onerror="this.onerror=null;this.src=\'' + fbThumb + '\';">' +
+                                '<span class="absolute bottom-0.5 inset-x-0.5 text-center font-en text-[8px] font-bold bg-[#061321]/90 text-[#D4AF37] rounded-xs">' + c.postcode + '</span>' +
                             '</div>' +
                             '<div class="min-w-0 flex-1 space-y-0.5">' +
                                 '<div class="flex items-center gap-2">' +
@@ -3320,7 +3392,7 @@
                     });
                 }
 
-                // 3) Render Cinematic Showcase Stage (Mobile + Desktop)
+                // 3) Render Cinematic Showcase Stage (Full Uncropped Images + Gallery Strip)
                 var cur = filtered[activeIndex] || flagshipCentersData[0];
                 var items = cur.imgs.map(function (e) { return typeof e === 'string' ? { src: e } : e; });
                 var many = items.length > 1;
@@ -3328,20 +3400,31 @@
                 var fbUrl = 'https://placehold.co/960x640/081B2E/D4AF37?text=' + encodeURIComponent(cur.title.en);
 
                 var slides = items.map(function (it, idx) {
-                    return '<img src="' + it.src + '" alt="' + cur.title[lang] + '" class="hc-slide editorial-photo' + (idx === 0 ? ' is-active' : '') + '" decoding="async" onerror="this.onerror=null;this.src=\'' + fbUrl + '\';">';
+                    return '<img src="' + it.src + '" alt="' + cur.title[lang] + ' (' + (idx + 1) + ')" class="hc-slide' + (idx === 0 ? ' is-active' : '') + '" decoding="async" onerror="this.onerror=null;this.src=\'' + fbUrl + '\';">';
                 }).join('');
-                var dots = many ? items.map(function (_, idx) {
-                    return '<button type="button" class="hc-dot' + (idx === 0 ? ' is-active' : '') + '" aria-label="Slide ' + (idx + 1) + '"></button>';
-                }).join('') : '';
+
+                var photoCountText = (lang === 'ar' ? 'صورة ' : 'Photo ') + '1 / ' + items.length;
                 var navs = many
-                    ? '<button type="button" class="hc-nav hc-nav-left" data-dir="' + (rtl ? 1 : -1) + '" aria-label="Prev"><i class="fa-solid fa-chevron-left text-xs"></i></button>' +
-                      '<button type="button" class="hc-nav hc-nav-right" data-dir="' + (rtl ? -1 : 1) + '" aria-label="Next"><i class="fa-solid fa-chevron-right text-xs"></i></button>' +
-                      '<div class="hc-dots">' + dots + '</div>'
+                    ? '<span class="hc-photo-counter ltr:left-3.5 rtl:right-3.5"><i class="fa-regular fa-images text-[10px]"></i><span class="hc-counter-val">' + photoCountText + '</span></span>' +
+                      '<button type="button" class="hc-nav hc-nav-left" data-dir="' + (rtl ? 1 : -1) + '" aria-label="' + (lang === 'ar' ? 'الصورة السابقة' : 'Previous Photo') + '"><i class="fa-solid fa-chevron-left text-xs"></i></button>' +
+                      '<button type="button" class="hc-nav hc-nav-right" data-dir="' + (rtl ? -1 : 1) + '" aria-label="' + (lang === 'ar' ? 'الصورة التالية' : 'Next Photo') + '"><i class="fa-solid fa-chevron-right text-xs"></i></button>'
+                    : '';
+
+                var thumbStripHtml = many
+                    ? '<div class="hc-thumb-strip" role="group" aria-label="' + (lang === 'ar' ? 'صور المركز' : 'Center Photos') + '">' +
+                        items.map(function (it, idx) {
+                            return '<button type="button" class="hc-thumb-btn' + (idx === 0 ? ' is-active' : '') + '" data-slide-idx="' + idx + '" aria-label="' + (lang === 'ar' ? 'عرض الصورة ' : 'View photo ') + (idx + 1) + '">' +
+                                '<img src="' + it.src + '" alt="' + cur.title[lang] + ' ' + (idx + 1) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + fbUrl + '\';">' +
+                                '<span class="hc-thumb-badge font-en">0' + (idx + 1) + '</span>' +
+                            '</button>';
+                        }).join('') +
+                      '</div>'
                     : '';
 
                 var counterLabel = String(activeIndex + 1).padStart(2, '0') + ' / ' + String(filtered.length).padStart(2, '0');
                 var prevBtnHtml = filtered.length > 1
                     ? '<div class="flex items-center gap-1.5">' +
+                          '<span class="hidden sm:inline text-[11px] text-muted me-1">' + (lang === 'ar' ? 'تبديل المركز:' : 'Switch center:') + '</span>' +
                           '<button type="button" onclick="stepActiveCenter(-1)" aria-label="Previous Center" class="w-8 h-8 rounded-full border border-gold-line bg-subtle text-main hover:text-gold flex items-center justify-center transition cursor-pointer">' +
                               '<i class="fa-solid ' + (rtl ? 'fa-chevron-right' : 'fa-chevron-left') + ' text-[11px]"></i>' +
                           '</button>' +
@@ -3352,29 +3435,31 @@
                     : '';
 
                 detail.innerHTML =
-                    '<div class="arch-frame editorial-photo-wrap">' +
+                    '<div class="arch-frame">' +
                         '<span class="arch-corner arch-corner-tl" aria-hidden="true"></span>' +
                         '<span class="arch-corner arch-corner-tr" aria-hidden="true"></span>' +
                         '<span class="arch-corner arch-corner-bl" aria-hidden="true"></span>' +
                         '<span class="arch-corner arch-corner-br" aria-hidden="true"></span>' +
 
-                        '<!-- Top One-Thumb Center Switcher Bar -->' +
-                        '<div class="relative z-10 px-4 sm:px-6 py-3 bg-surface border-b border-hairline flex items-center justify-between gap-3">' +
-                            '<div class="flex items-center gap-2.5 text-xs">' +
+                        '<!-- Top Center Switcher & District Info Bar (Zero Overlap on Photos) -->' +
+                        '<div class="relative z-10 px-4 sm:px-6 py-3 bg-surface border-b border-hairline flex flex-wrap items-center justify-between gap-2.5">' +
+                            '<div class="flex flex-wrap items-center gap-2 text-xs min-w-0">' +
                                 '<span class="font-en font-bold text-gold px-2.5 py-0.5 rounded-full bg-subtle border border-gold-line">' + counterLabel + '</span>' +
-                                '<span class="font-semibold text-secondary truncate">' + cur.tag[lang] + '</span>' +
+                                '<span class="font-bold text-gold">' + cur.tag[lang] + '</span>' +
+                                '<span class="text-muted">•</span>' +
+                                '<span class="text-secondary inline-flex items-center gap-1 truncate"><i class="fa-solid fa-location-dot text-gold text-[10px]"></i><span>' + cur.district[lang] + '</span></span>' +
                             '</div>' +
                             prevBtnHtml +
                         '</div>' +
 
-                        '<!-- Cinematic Photo Slider -->' +
+                        '<!-- Full Uncropped Photo Stage -->' +
                         '<div class="hc-stage-slider">' +
                             slides +
-                            '<div class="absolute inset-0 bg-gradient-to-t from-[#061321]/75 via-transparent to-transparent pointer-events-none z-[2]"></div>' +
-                            '<span class="absolute top-3.5 ltr:left-3.5 rtl:right-3.5 z-10 dr-glass-plate text-[#D4AF37] text-[11px] font-bold px-3 py-1 rounded-full">' + cur.tag[lang] + '</span>' +
-                            '<span class="absolute bottom-3.5 ltr:left-3.5 rtl:right-3.5 z-10 dr-glass-plate text-[#FBF7EB] text-[11px] px-3 py-1 rounded-full inline-flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-[#D4AF37] text-[10px]"></i><span>' + cur.district[lang] + '</span></span>' +
                             navs +
                         '</div>' +
+
+                        '<!-- Interactive Thumbnail Filmstrip for All Photos of This Hospital -->' +
+                        thumbStripHtml +
 
                         '<!-- Details & 2x2 Subspecialties Grid -->' +
                         '<div class="relative z-10 p-5 sm:p-7 space-y-5">' +
@@ -3397,40 +3482,45 @@
                             '<div class="pt-3 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
                                 '<span class="text-[11px] text-muted inline-flex items-center gap-1.5">' +
                                     '<i class="fa-solid fa-shield-halved text-gold"></i>' +
-                                    '<span>' + (lang === 'ar' ? 'مستشفى بريطاني معتمد وخاضع لرقابة CQC' : 'CQC-Regulated UK Specialist Center') + '</span>' +
+                                    '<span>' + (lang === 'ar' ? 'مركز عيون بريطاني معتمد وخاضع لرقابة CQC' : 'CQC-Regulated UK Ophthalmic Center') + '</span>' +
                                 '</span>' +
                                 '<button type="button" onclick="inquireCenter(event, \'' + cur.id + '\')" class="btn-editorial px-6 py-3 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2">' +
                                     '<i class="fa-regular fa-calendar-check"></i>' +
-                                    '<span>' + (lang === 'ar' ? 'طلب موعد في هذا المستشفى' : 'Request Appointment Here') + '</span>' +
+                                    '<span>' + (lang === 'ar' ? 'طلب موعد في هذا المركز' : 'Request Appointment Here') + '</span>' +
                                 '</button>' +
                             '</div>' +
                         '</div>' +
                     '</div>';
 
-                var root = detail.querySelector('.hc-stage-slider');
-                if (root && many) centerSliderCleanup = initCenterSlider(root);
+                var cardEl = detail.querySelector('.arch-frame');
+                if (cardEl && many) centerSliderCleanup = initCenterSlider(cardEl, lang);
             } catch (e) {}
         }
 
-        function initCenterSlider(root) {
-            var slides = Array.prototype.slice.call(root.querySelectorAll('.hc-slide'));
-            var dots = Array.prototype.slice.call(root.querySelectorAll('.hc-dot'));
+        function initCenterSlider(root, lang) {
+            var stage = root.querySelector('.hc-stage-slider') || root;
+            var slides = Array.prototype.slice.call(stage.querySelectorAll('.hc-slide'));
+            var thumbs = Array.prototype.slice.call(root.querySelectorAll('.hc-thumb-btn'));
+            var counterEl = stage.querySelector('.hc-counter-val');
             var cur = 0, timer = null, startX = 0;
             var show = function (i) {
                 cur = i;
                 slides.forEach(function (el, k) { el.classList.toggle('is-active', k === i); });
-                dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+                thumbs.forEach(function (t, k) { t.classList.toggle('is-active', k === i); });
+                if (counterEl) {
+                    counterEl.textContent = (lang === 'ar' ? 'صورة ' : 'Photo ') + (i + 1) + ' / ' + slides.length;
+                }
             };
             var step = function (d) { show((cur + d + slides.length) % slides.length); };
             var play = function () { clearInterval(timer); timer = setInterval(function () { step(1); }, 4500); };
-            root.querySelectorAll('.hc-nav').forEach(function (b) {
+            stage.querySelectorAll('.hc-nav').forEach(function (b) {
                 b.addEventListener('click', function () { step(parseInt(b.dataset.dir, 10)); play(); });
             });
-            dots.forEach(function (d, k) {
-                d.addEventListener('click', function () { show(k); play(); });
+            thumbs.forEach(function (t, k) {
+                t.addEventListener('click', function () { show(k); play(); });
             });
-            root.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
-            root.addEventListener('touchend', function (e) {
+            stage.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+            stage.addEventListener('touchend', function (e) {
                 var dx = e.changedTouches[0].clientX - startX;
                 if (Math.abs(dx) > 40) { step(dx > 0 ? -1 : 1); play(); }
             }, { passive: true });
