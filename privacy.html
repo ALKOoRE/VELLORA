@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سياسة الخصوصية والسرية الطبية | VELLORA فيلورا — طب وجراحة العيون</title>
-
     <meta name="description" content="سياسة الخصوصية والسرية الطبية لدى VELLORA فيلورا: كيف نستلم بياناتك وفحوصات العيون والتقارير الطبية ونحميها وفق أعلى معايير السرية البريطانية.">
     <meta name="theme-color" content="#0D2036" id="meta-theme-color">
     <meta property="og:type" content="website">
@@ -16,546 +15,22 @@
     <meta property="og:locale:alternate" content="en_GB">
     <link rel="icon" type="image/png" href="favicon.png">
 
-    <!-- Google Fonts: Amiri & IBM Plex Sans Arabic (AR) + Cormorant Garamond & Plus Jakarta Sans (EN) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome 6.4.0 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
-
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <script>
-        // Midnight Editorial theme enforced permanently
-
-        function handleOrnamentError(imgEl) {
-            try {
-                if (!imgEl) return;
-                imgEl.style.display = 'none';
-                var fb = imgEl.parentElement && imgEl.parentElement.querySelector('.ornament-fallback');
-                if (fb) fb.classList.remove('hidden');
-            } catch (e) {}
-        }
-
-        function handleCenterLogoError(imgEl) {
-            try {
-                if (!imgEl) return;
-                imgEl.style.display = 'none';
-                var fb = imgEl.parentElement && imgEl.parentElement.querySelector('.center-logo-fallback');
-                if (fb) fb.classList.remove('hidden');
-            } catch (e) {}
-        }
-    </script>
-
-    <style>
-        /* =========================================================
-           1. DUAL THEME TOKENS (IVORY & MIDNIGHT EDITORIAL)
-           ========================================================= */
-        :root,
-        [data-theme="midnight"] {
-            --bg-canvas: #061321;
-            --bg-surface: #0C1F34;
-            --bg-subtle: #091829;
-            --bg-ribbon: #0B1C30;
-            --text-main: #F7F3EA;
-            --text-secondary: #D4DCE6;
-            --text-muted: #9BAAC0;
-            --gold: #DFBC4F;
-            --gold-bright: #E8C975;
-            --gold-soft: rgba(212, 175, 55, 0.15);
-            --border-line: rgba(247, 243, 234, 0.13);
-            --border-gold: rgba(212, 175, 55, 0.42);
-            --btn-primary-bg: #D4AF37;
-            --btn-primary-text: #061321;
-            --btn-primary-hover: #E6C75E;
-            --shadow-soft: 0 24px 56px -22px rgba(0, 0, 0, 0.65);
-        }
-
-        /* =========================================================
-           2. BASE TYPOGRAPHY & UTILITIES
-           ========================================================= */
-        html {
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-        }
-        body {
-            font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-canvas);
-            color: var(--text-main);
-            transition: background-color 0.35s ease, color 0.35s ease;
-            overflow-x: hidden;
-            font-variant-numeric: lining-nums tabular-nums;
-        }
-        html[lang="en"] body {
-            font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
-        }
-        .font-display { font-family: 'Amiri', serif; font-weight: 700; }
-        html[lang="en"] .font-display { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
-        .font-en { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .font-serif-en { font-family: 'Cormorant Garamond', serif; }
-
-        .bg-canvas { background-color: var(--bg-canvas); }
-        .bg-surface { background-color: var(--bg-surface); }
-        .bg-subtle { background-color: var(--bg-subtle); }
-        .text-main { color: var(--text-main); }
-        .text-secondary { color: var(--text-secondary); }
-        .text-muted { color: var(--text-muted); }
-        .text-gold { color: var(--gold); }
-        .border-hairline { border-color: var(--border-line); }
-        .border-gold-line { border-color: var(--border-gold); }
-
-        html[dir="rtl"] .dir-ltr-only { display: none; }
-        html[dir="ltr"] .dir-rtl-only { display: none; }
-
-        /* =========================================================
-           3. 3-LAYER SEAMLESS HEADER & FOOTER BANNER
-           ========================================================= */
-        .vellora-header-banner,
-        .vellora-footer-banner {
-            position: relative;
-            isolation: isolate;
-            width: 100%;
-            height: var(--bar-h);
-            background: linear-gradient(90deg, #E6D9BE 0%, #EFE5D0 20%, #F1E8D5 50%, #EFE5D0 80%, #E6D9BE 100%);
-            border-bottom: 1.5px solid rgba(166, 124, 55, 0.55);
-            overflow: hidden;
-            transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-        }
-        .vellora-header-banner {
-            --bar-h: 74px;
-            --logo-clear: 78px;
-            box-shadow: 0 12px 30px -14px rgba(8, 27, 46, 0.22);
-        }
-        @media (min-width: 640px) {
-            .vellora-header-banner { --bar-h: 96px; --logo-clear: 130px; }
-        }
-        .vellora-footer-banner {
-            --bar-h: 88px;
-            --logo-clear: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-top: 1px solid rgba(166, 124, 55, 0.35);
-        }
-        @media (min-width: 640px) {
-            .vellora-footer-banner { --bar-h: 130px; --logo-clear: 155px; }
-        }
-
-        [data-theme="midnight"] .vellora-header-banner,
-        [data-theme="midnight"] .vellora-footer-banner {
-            background: linear-gradient(90deg, #0D2036 0%, #173454 50%, #0D2036 100%);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.48);
-        }
-        [data-theme="midnight"] .vellora-header-banner { box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.7); }
-        [data-theme="midnight"] .vellora-footer-banner { border-top: 1px solid rgba(212, 175, 55, 0.3); }
-
-        .banner-filigree-arcs {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.34;
-            pointer-events: none;
-            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(50% - var(--logo-clear) - 42px), transparent calc(50% - var(--logo-clear)), transparent calc(50% + var(--logo-clear)), #000 calc(50% + var(--logo-clear) + 42px), #000 100%);
-            mask-image: linear-gradient(90deg, #000 0%, #000 calc(50% - var(--logo-clear) - 42px), transparent calc(50% - var(--logo-clear)), transparent calc(50% + var(--logo-clear)), #000 calc(50% + var(--logo-clear) + 42px), #000 100%);
-        }
-        [data-theme="midnight"] .banner-filigree-arcs { opacity: 0.28; }
-
-        .ornament-slot {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: calc(var(--bar-h) * 0.50);
-            overflow: hidden;
-            pointer-events: none;
-            mix-blend-mode: multiply;
-        }
-        .ornament-left { left: 0; -webkit-mask-image: linear-gradient(to right, #000 68%, transparent 100%); mask-image: linear-gradient(to right, #000 68%, transparent 100%); }
-        .ornament-right { right: 0; -webkit-mask-image: linear-gradient(to left, #000 68%, transparent 100%); mask-image: linear-gradient(to left, #000 68%, transparent 100%); }
-        [data-theme="midnight"] .ornament-slot { mix-blend-mode: screen; opacity: 0.78; }
-        .ornament-slot img { position: absolute; top: -9%; height: 118%; width: auto; max-width: none; display: block; filter: brightness(1.08) contrast(1.12) saturate(1.06); }
-        .ornament-left img { left: 0; }
-        .ornament-right img { right: 0; }
-        [data-theme="midnight"] .ornament-slot img { filter: invert(1) hue-rotate(180deg) sepia(0.35) saturate(1.15) brightness(0.86) contrast(1.08); }
-
-        .ornament-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
-        .orn-fill { fill: #081B2E; }
-        .orn-stroke { stroke: #C49A52; }
-        .orn-accent { fill: #C49A52; }
-        [data-theme="midnight"] .orn-fill { fill: #0B1D33; }
-        [data-theme="midnight"] .orn-stroke { stroke: #B99246; }
-        [data-theme="midnight"] .orn-accent { fill: #B99246; }
-
-        .banner-center-logo { height: calc(var(--bar-h) - 14px); width: auto; object-fit: contain; display: block; }
-        .vellora-footer-banner .banner-center-logo { height: calc(var(--bar-h) - 18px); }
-        [data-theme="midnight"] img.banner-center-logo,
-        img.banner-center-logo { mix-blend-mode: multiply; filter: brightness(1.08) contrast(1.12) saturate(1.08); }
-        [data-theme="midnight"] img.banner-center-logo { mix-blend-mode: screen; filter: brightness(1.08) contrast(1.12) invert(1) hue-rotate(180deg) saturate(1.18) brightness(1.04); }
-        .center-logo-fallback { filter: none !important; mix-blend-mode: normal !important; }
-        .logo-ink { fill: #081B2E; }
-        [data-theme="midnight"] .logo-ink { fill: #F7F3EA; }
-
-        .header-center-cluster {
-            position: relative;
-            height: 100%;
-            width: 100%;
-            max-width: 1280px;
-            margin: 0 auto;
-            padding-inline: calc(var(--bar-h) * 0.56);
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        @media (min-width: 640px) { .header-center-cluster { gap: 1.25rem; } }
-        @media (max-width: 639px) {
-            .header-center-cluster { padding-inline: calc(var(--bar-h) * 0.44); gap: 0.3rem; }
-            .hdr-pill { gap: 0.22rem; padding-inline: 0.45rem !important; height: 28px !important; font-size: 10px !important; }
-            .hdr-pill i { font-size: 10px !important; }
-            .vellora-header-banner .banner-center-logo { height: calc(var(--bar-h) - 22px); max-width: 82px; }
-        }
-
-        .hdr-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-            border-radius: 9999px;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
-        }
-        .hdr-pill:hover { transform: translateY(-1px); }
-        .hdr-pill-navy { background-color: #081B2E; color: #FBF7EB; border: 1px solid rgba(212, 175, 55, 0.6); }
-        [data-theme="midnight"] .hdr-pill-navy { background-color: rgba(6, 19, 33, 0.68); color: #F7F3EA; border: 1px solid rgba(212, 175, 55, 0.62); }
-        .hdr-pill-gold { background: linear-gradient(135deg, #D4AF37 0%, #B88B38 100%); color: #081B2E; border: 1px solid rgba(139, 99, 33, 0.65); }
-        .hdr-pill-wa { background-color: #0F7A3A; color: #FFFFFF; border: 1px solid rgba(110, 231, 160, 0.45); }
-
-        /* =========================================================
-           4. ARCHITECTURAL COMPONENTS FOR PRIVACY BODY
-           ========================================================= */
-        .arch-frame {
-            position: relative;
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            box-shadow: var(--shadow-soft);
-            overflow: hidden;
-        }
-        .arch-frame::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: radial-gradient(ellipse 65% 48% at 50% 0%, var(--gold-soft), transparent 72%);
-        }
-        .arch-corner {
-            position: absolute;
-            width: 15px;
-            height: 15px;
-            border-color: var(--gold-bright);
-            pointer-events: none;
-            z-index: 2;
-        }
-        .arch-corner-tl { top: 10px; left: 10px; border-top: 1.5px solid; border-left: 1.5px solid; }
-        .arch-corner-tr { top: 10px; right: 10px; border-top: 1.5px solid; border-right: 1.5px solid; }
-        .arch-corner-bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
-        .arch-corner-br { bottom: 10px; right: 10px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
-
-        .arch-card {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-line);
-            border-radius: 10px;
-            box-shadow: var(--shadow-soft);
-            transition: border-color 0.25s ease, transform 0.25s ease;
-        }
-        .arch-card:hover { border-color: var(--border-gold); }
-
-        .btn-editorial {
-            background-color: var(--btn-primary-bg);
-            color: var(--btn-primary-text);
-            border: 1px solid var(--btn-primary-bg);
-            border-radius: 6px;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
-        .btn-editorial:hover { background-color: var(--btn-primary-hover); transform: translateY(-1px); }
-
-        .btn-outline-editorial {
-            background-color: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border-gold);
-            border-radius: 6px;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
-        .btn-outline-editorial:hover { background-color: var(--gold-soft); border-color: var(--gold); }
-
-        .btn-whatsapp {
-            background-color: #137A46;
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 6px;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
-        .btn-whatsapp:hover { background-color: #179254; transform: translateY(-1px); }
-
-        .toc-link {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            padding: 0.55rem 0.75rem;
-            border-radius: 7px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            border: 1px solid transparent;
-            transition: all 0.2s ease;
-        }
-        .toc-link:hover {
-            background-color: var(--gold-soft);
-            color: var(--text-main);
-        }
-        .toc-link.is-active {
-            background-color: var(--gold-soft);
-            border-color: var(--border-gold);
-            color: var(--gold);
-            font-weight: 700;
-        }
-        .toc-num {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: var(--gold);
-            width: 22px;
-            flex-shrink: 0;
-        }
-
-        .clause-card {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-line);
-            border-radius: 10px;
-            box-shadow: var(--shadow-soft);
-            overflow: hidden;
-            scroll-margin-top: 120px;
-            transition: border-color 0.25s ease;
-        }
-        .clause-card:hover { border-color: var(--border-gold); }
-        .clause-header {
-            background-color: var(--bg-subtle);
-            border-bottom: 1px solid var(--border-line);
-        }
-
-        .h-scroll-track {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x proximity;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-        .h-scroll-track::-webkit-scrollbar { display: none; }
-
-        #vellora-toast {
-            background-color: #081B2E;
-            color: #FBF7EB;
-            border: 1px solid #D4AF37;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        ::-webkit-scrollbar { width: 7px; }
-        ::-webkit-scrollbar-track { background: var(--bg-canvas); }
-        ::-webkit-scrollbar-thumb { background: var(--gold-bright); }
-
-        /* Symmetrical 3-Button Header Balance (Centered between Corner Ornaments & Logo) */
-        .hdr-side-slot {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 0;
-        }
-        .hdr-action-group {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.22rem;
-            border-radius: 9999px;
-            background-color: rgba(6, 19, 33, 0.58);
-            border: 1px solid rgba(212, 175, 55, 0.38);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.55);
-        }
-        .hdr-lang-balanced {
-            min-width: 84px;
-        }
-        @media (min-width: 640px) {
-            .hdr-lang-balanced {
-                min-width: 118px;
-            }
-        }
-        @media (max-width: 639px) {
-            .hdr-action-group {
-                gap: 0.2rem;
-                padding: 0.14rem;
-            }
-            .hdr-lang-balanced {
-                min-width: 68px;
-            }
-        }
-    
-        /* =========================================================
-           CUSTOM UPLOADED HEADER & FOOTER BANNER (vellora-footer-banner.jpg)
-           Exact #01112B background match + Enlarged Side Waves + Crisp Center Logo
-           ========================================================= */
-        .vellora-header-banner,
-        [data-theme="midnight"] .vellora-header-banner,
-        [data-theme="ivory"] .vellora-header-banner,
-        .vellora-footer-banner,
-        [data-theme="midnight"] .vellora-footer-banner,
-        [data-theme="ivory"] .vellora-footer-banner {
-            background: linear-gradient(90deg, #000F26 0%, #01112B 22%, #01112B 78%, #000F26 100%) !important;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.48) !important;
-            box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.72) !important;
-        }
-        .vellora-footer-banner,
-        [data-theme="midnight"] .vellora-footer-banner,
-        [data-theme="ivory"] .vellora-footer-banner {
-            border-top: 1px solid rgba(212, 175, 55, 0.42) !important;
-        }
-
-        /* Side Golden Waves */
-        .header-wave-slot {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: calc(var(--bar-h) * 1.48);
-            overflow: hidden;
-            pointer-events: none;
-        }
-        .header-wave-left {
-            left: 0;
-            -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
-            mask-image: linear-gradient(to right, #000 72%, transparent 100%);
-        }
-        .header-wave-right {
-            right: 0;
-            -webkit-mask-image: linear-gradient(to left, #000 72%, transparent 100%);
-            mask-image: linear-gradient(to left, #000 72%, transparent 100%);
-        }
-        .header-wave-slot img {
-            position: absolute;
-            height: 215%;
-            width: auto;
-            max-width: none;
-            display: block;
-            filter: none !important;
-            mix-blend-mode: normal !important;
-        }
-        .header-wave-left img {
-            top: 0;
-            left: 0;
-        }
-        .header-wave-right img {
-            bottom: 0;
-            right: 0;
-            top: auto;
-        }
-
-        /* Crisp Center Logo (Tightly Cropped from vellora-footer-banner.jpg) */
-        .header-brand-logo-wrap {
-            position: relative;
-            display: block;
-            height: calc(var(--bar-h) - 8px);
-            width: calc((var(--bar-h) - 8px) * 1.96);
-            overflow: hidden;
-            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-            mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-        }
-        .header-brand-logo-img {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            height: 149%;
-            width: auto;
-            max-width: none;
-            transform: translate(-50%, -44.8%);
-            display: block;
-            image-rendering: -webkit-optimize-contrast;
-            filter: none !important;
-            mix-blend-mode: normal !important;
-        }
-        .vellora-footer-banner .header-brand-logo-wrap {
-            height: calc(var(--bar-h) - 14px);
-            width: calc((var(--bar-h) - 14px) * 1.96);
-        }
-
-        @media (max-width: 639px) {
-            .header-wave-slot {
-                width: calc(var(--bar-h) * 1.15);
-            }
-            .header-brand-logo-wrap {
-                height: calc(var(--bar-h) - 14px);
-                width: min(124px, calc((var(--bar-h) - 14px) * 1.96));
-            }
-            .vellora-footer-banner .header-brand-logo-wrap {
-                height: calc(var(--bar-h) - 16px);
-                width: min(176px, calc((var(--bar-h) - 16px) * 1.96));
-            }
-        }
-
-    
-        /* =========================================================
-           MOBILE HEADER CLEARANCE FIX (No Overlap With Center Logo)
-           ========================================================= */
-        @media (max-width: 639px) {
-            .header-center-cluster {
-                padding-inline: 0.35rem !important;
-                gap: 0.25rem !important;
-            }
-            .hdr-action-group {
-                gap: 0.16rem !important;
-                padding: 0.12rem !important;
-            }
-            .hdr-lang-balanced {
-                min-width: 54px !important;
-            }
-            .hdr-pill {
-                gap: 0.18rem !important;
-                padding-inline: 0.38rem !important;
-                height: 25px !important;
-                font-size: 9.5px !important;
-            }
-            .hdr-pill i {
-                font-size: 9px !important;
-            }
-            .vellora-header-banner .header-brand-logo-wrap {
-                height: calc(var(--bar-h) - 24px) !important;
-                width: min(88px, calc((var(--bar-h) - 24px) * 1.96)) !important;
-            }
-        }
-</style>
+    <link rel="stylesheet" href="privacy.css">
+    <script src="privacy.js" defer></script>
 </head>
 <body id="top" class="selection:bg-[#C49A52] selection:text-[#061321]">
 
-    <!-- =========================================================
-         1. FIXED 3-LAYER SEAMLESS HEADER BANNER
-         ========================================================= -->
     <header class="fixed top-0 inset-x-0 z-50">
         <div class="vellora-header-banner">
-            <!-- Custom Header Banner Side Waves (vellora-footer-banner.jpg) -->
-            <div class="header-wave-slot header-wave-left" aria-hidden="true">
-                <img src="vellora-footer-banner.jpg" alt="" fetchpriority="high">
-            </div>
-            <div class="header-wave-slot header-wave-right" aria-hidden="true">
-                <img src="vellora-footer-banner.jpg" alt="" fetchpriority="high">
-            </div>
+            <div class="header-wave-slot header-wave-left" aria-hidden="true"><img src="vellora-footer-banner.jpg" alt="" fetchpriority="high"></div>
+            <div class="header-wave-slot header-wave-right" aria-hidden="true"><img src="vellora-footer-banner.jpg" alt="" fetchpriority="high"></div>
 
             <div class="header-center-cluster">
                 <div class="hdr-side-slot">
@@ -567,38 +42,28 @@
 
                 <a id="hdr-logo-link" href="index.html?lang=ar" class="flex items-center justify-center focus:outline-none shrink-0" aria-label="VELLORA">
                     <span class="header-brand-logo-wrap">
-                        <img src="vellora-footer-banner.jpg"
-                             alt="VELLORA — UK Ophthalmic Concierge"
-                             fetchpriority="high"
-                             class="header-brand-logo-img">
+                        <img src="vellora-footer-banner.jpg" alt="VELLORA — UK Ophthalmic Concierge" fetchpriority="high" class="header-brand-logo-img">
                     </span>
                 </a>
 
                 <div class="hdr-side-slot">
                     <div class="hdr-action-group">
-                    <a id="hdr-home-btn" href="index.html?lang=ar" class="hdr-pill hdr-pill-gold h-8 px-4 text-xs">
-                        <i class="fa-solid fa-house text-xs"></i>
-                        <span id="hdr-home-label">الرئيسية</span>
-                    </a>
-                    <a href="https://wa.me/963930888475" target="_blank" rel="noopener" class="hdr-pill hdr-pill-wa h-8 px-3.5 text-xs" aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span id="hdr-wa-label">واتساب</span>
-                    </a>
-                                    </div>
+                        <a id="hdr-home-btn" href="index.html?lang=ar" class="hdr-pill hdr-pill-gold h-8 px-4 text-xs">
+                            <i class="fa-solid fa-house text-xs"></i>
+                            <span id="hdr-home-label">الرئيسية</span>
+                        </a>
+                        <a href="https://wa.me/963930888475" target="_blank" rel="noopener" class="hdr-pill hdr-pill-wa h-8 px-3.5 text-xs" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span id="hdr-wa-label">واتساب</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- =========================================================
-         2. REDESIGNED PRIVACY POLICY BODY (<main>)
-         ========================================================= -->
     <main class="pt-28 sm:pt-36 pb-16 bg-canvas">
-
-        <!-- Architectural Legal Hero Statement -->
         <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-
-            <!-- Breadcrumb + Last Updated Metadata -->
             <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
                 <nav aria-label="Breadcrumb" class="flex items-center gap-2">
                     <a id="crumb-home" href="index.html?lang=ar" class="hover:text-gold transition-colors font-semibold text-secondary">الرئيسية</a>
@@ -612,7 +77,6 @@
                 </span>
             </div>
 
-            <!-- Framed Architectural Header Card -->
             <div class="arch-frame px-6 py-8 sm:px-12 sm:py-12 text-center">
                 <span class="arch-corner arch-corner-tl" aria-hidden="true"></span>
                 <span class="arch-corner arch-corner-tr" aria-hidden="true"></span>
@@ -626,35 +90,26 @@
                             <span id="hero-kicker">ميثاق السرية الطبية • المملكة المتحدة</span>
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-subtle border border-hairline font-en text-[10px] font-semibold text-secondary">
-                            UK GDPR &amp; Data Protection Principles
+                            UK GDPR & Data Protection Principles
                         </span>
                     </div>
 
-                    <h1 id="page-title" class="font-display text-3xl sm:text-5xl text-main leading-[1.35]">
-                        سياسة الخصوصية والسرية الطبية
-                    </h1>
-
+                    <h1 id="page-title" class="font-display text-3xl sm:text-5xl text-main leading-[1.35]">سياسة الخصوصية والسرية الطبية</h1>
                     <p id="page-lead" class="text-sm sm:text-base text-secondary leading-[1.9] max-w-2xl mx-auto">
                         في <strong class="text-main font-semibold">VELLORA</strong>، نُعامل تقاريرك وبياناتك الشخصية بالدرجة نفسها من السرية التي تلتزم بها أرقى المستشفيات البريطانية. توضّح هذه الوثيقة بواقعية وشفافية تامة ما نستلمه منك، وكيف نستخدمه، وحقوقك الكاملة في التحكم بملفك.
                     </p>
                 </div>
             </div>
 
-            <!-- 4 Realistic At-a-Glance Commitments -->
             <div id="glance-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </section>
 
-        <!-- Mobile Horizontal Quick Jump Bar (< lg) -->
         <div class="lg:hidden max-w-6xl mx-auto px-4 mt-8">
             <div id="mobile-toc-track" class="h-scroll-track gap-2 pb-1" aria-label="Quick Clause Navigation"></div>
         </div>
 
-        <!-- Two-Column Legal Dossier: Sticky Sidebar (4 cols) + 8 Structured Clauses (8 cols) -->
         <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 lg:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-            <!-- Sticky Sidebar (Desktop) -->
             <aside class="hidden lg:block lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-                <!-- Interactive TOC -->
                 <div class="arch-card p-5">
                     <h2 class="text-xs font-bold uppercase tracking-wider text-gold pb-3 mb-2.5 border-b border-hairline flex items-center gap-2">
                         <i class="fa-solid fa-list-ul"></i>
@@ -663,7 +118,6 @@
                     <nav id="toc-list" class="space-y-1" aria-label="Table of Contents"></nav>
                 </div>
 
-                <!-- Direct Privacy Action Card -->
                 <div class="arch-frame p-5 space-y-3.5">
                     <span class="arch-corner arch-corner-tl" aria-hidden="true"></span>
                     <span class="arch-corner arch-corner-tr" aria-hidden="true"></span>
@@ -673,9 +127,7 @@
                     <div class="relative z-10 space-y-2">
                         <span id="req-kicker" class="font-en text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Data Rights Desk</span>
                         <h3 id="req-title" class="font-display text-lg text-main">هل ترغب بتعديل أو حذف ملفك؟</h3>
-                        <p id="req-desc" class="text-xs text-secondary leading-relaxed">
-                            يمكنك طلب نسخة من بياناتك أو حذف محادثتك وتقاريرك بالكامل في أي وقت عبر رسالة مباشرة.
-                        </p>
+                        <p id="req-desc" class="text-xs text-secondary leading-relaxed">يمكنك طلب نسخة من بياناتك أو حذف محادثتك وتقاريرك بالكامل في أي وقت عبر رسالة مباشرة.</p>
                     </div>
                     <button type="button" onclick="launchPrivacyRequest()" class="relative z-10 btn-whatsapp w-full py-2.5 px-4 text-xs font-bold inline-flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-base"></i>
@@ -683,7 +135,6 @@
                     </button>
                 </div>
 
-                <!-- Related Document & Home -->
                 <div class="arch-card p-4 space-y-3">
                     <a id="sidebar-terms-link" href="terms.html?lang=ar" class="flex items-center justify-between gap-3 group p-1.5 rounded-md hover:bg-subtle transition">
                         <div class="flex items-center gap-3 min-w-0">
@@ -707,10 +158,8 @@
                 </div>
             </aside>
 
-            <!-- 8 Structured Privacy Clauses (8 cols) -->
             <div class="lg:col-span-8 space-y-5" id="clauses-container"></div>
 
-            <!-- Mobile Privacy Action & Terms Footer Block (< lg) -->
             <div class="lg:hidden space-y-4 pt-2">
                 <div class="arch-frame p-5 space-y-3.5 text-center">
                     <span class="arch-corner arch-corner-tl" aria-hidden="true"></span>
@@ -738,25 +187,13 @@
         </section>
     </main>
 
-    <!-- =========================================================
-         3. SLIM 3-LAYER FOOTER BANNER + SYMMETRICAL 3-COLUMN FOOTER
-         ========================================================= -->
     <footer class="bg-canvas border-t border-gold-line">
         <div class="vellora-footer-banner">
-            <!-- Custom Footer Banner Side Waves (vellora-footer-banner.jpg) -->
-            <div class="header-wave-slot header-wave-left" aria-hidden="true">
-                <img src="vellora-footer-banner.jpg" alt="" loading="lazy">
-            </div>
-            <div class="header-wave-slot header-wave-right" aria-hidden="true">
-                <img src="vellora-footer-banner.jpg" alt="" loading="lazy">
-            </div>
-
+            <div class="header-wave-slot header-wave-left" aria-hidden="true"><img src="vellora-footer-banner.jpg" alt="" loading="lazy"></div>
+            <div class="header-wave-slot header-wave-right" aria-hidden="true"><img src="vellora-footer-banner.jpg" alt="" loading="lazy"></div>
             <a id="ftr-logo-link" href="index.html?lang=ar" class="relative flex items-center justify-center focus:outline-none" aria-label="VELLORA">
                 <span class="header-brand-logo-wrap">
-                    <img src="vellora-footer-banner.jpg"
-                         alt="VELLORA — UK Ophthalmic Concierge"
-                         loading="lazy"
-                         class="header-brand-logo-img">
+                    <img src="vellora-footer-banner.jpg" alt="VELLORA — UK Ophthalmic Concierge" loading="lazy" class="header-brand-logo-img">
                 </span>
             </a>
         </div>
@@ -812,433 +249,5 @@
         <i class="fa-solid fa-circle-check text-[#D4AF37]"></i>
         <span id="vellora-toast-msg"></span>
     </div>
-
-    <script>
-        let currentLang = 'ar';
-        const currentTheme = 'midnight';
-        let toastTimer = null;
-
-        function setText(id, val) { var el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; }
-        function setHTML(id, val) { var el = document.getElementById(id); if (el && val !== undefined) el.innerHTML = val; }
-        function setHref(id, val) { var el = document.getElementById(id); if (el && val) el.href = val; }
-
-        function showToast(msg) {
-            var box = document.getElementById('vellora-toast');
-            var txt = document.getElementById('vellora-toast-msg');
-            if (!box || !txt) return;
-            txt.textContent = msg;
-            box.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(function () { box.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none'); }, 3000);
-        }
-
-        function applyTheme() {
-            document.documentElement.setAttribute('data-theme', 'midnight');
-        }
-        function toggleTheme() {}
-
-        function launchWhatsApp(message) {
-            var phone = "963930888475";
-            var q = message ? '&text=' + encodeURIComponent(message) : '';
-            var appUrl = 'whatsapp://send?phone=' + phone + q;
-            var fallbackApiUrl = 'https://api.whatsapp.com/send?phone=' + phone + q;
-            var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
-                           (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
-            if (isMobile) {
-                var fb = setTimeout(function () { if (!document.hidden) location.href = fallbackApiUrl; }, 1800);
-                document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(fb); }, { once: true });
-                location.href = appUrl;
-            } else {
-                var opened = false;
-                var markOpened = function () { opened = true; };
-                window.addEventListener('blur', markOpened, { once: true });
-                location.href = appUrl;
-                setTimeout(function () {
-                    window.removeEventListener('blur', markOpened);
-                    if (!opened) {
-                        showToast(currentLang === 'ar'
-                            ? 'جاري فتح تطبيق واتساب... تأكد من تثبيت تطبيق WhatsApp على جهازك'
-                            : 'Opening WhatsApp App... Please ensure WhatsApp Desktop is installed');
-                    }
-                }, 2400);
-            }
-        }
-
-        function launchPrivacyRequest() {
-            var msg = currentLang === 'ar'
-                ? 'السلام عليكم، أتواصل مع فريق الخصوصية في VELLORA بخصوص طلب (الاطلاع / التعديل / الحذف) لبياناتي وتقاريري الطبية.'
-                : 'Hello VELLORA Privacy Desk, I would like to submit a data rights request (Access / Correction / Erasure) regarding my medical file.';
-            launchWhatsApp(msg);
-        }
-
-        function launchCorporateInquiry() {
-            var msg = currentLang === 'ar'
-                ? 'السلام عليكم، نتواصل مع مكتب الشراكات المؤسسية في VELLORA لبحث فرص التعاون الطبي في مجال طب وجراحة العيون في بريطانيا.'
-                : 'Hello VELLORA Institutional Partnerships Desk, we would like to discuss corporate ophthalmology coordination in the UK.';
-            launchWhatsApp(msg);
-        }
-
-        document.addEventListener('click', function (e) {
-            var link = e.target.closest('a[href*="wa.me/"]');
-            if (!link) return;
-            e.preventDefault();
-            launchWhatsApp('');
-        });
-
-        /* ---------------- REALISTIC BILINGUAL CONTENT ---------------- */
-        const content = {
-            ar: {
-                pageTitleTag: 'سياسة الخصوصية والسرية الطبية | VELLORA فيلورا — طب وجراحة العيون',
-                langBtn: 'English', hdrHome: 'الرئيسية', hdrWa: 'واتساب',
-                crumbHome: 'الرئيسية', crumbCurrent: 'سياسة الخصوصية والسرية الطبية',
-                updated: 'آخر تحديث: 27 نوفمبر 2026',
-                heroKicker: 'ميثاق السرية الطبية • المملكة المتحدة',
-                title: 'سياسة الخصوصية والسرية الطبية',
-                lead: 'في <strong class="text-main font-semibold">VELLORA</strong>، نُعامل تقاريرك وبياناتك الشخصية بالدرجة نفسها من السرية التي تلتزم بها أرقى المستشفيات البريطانية. توضّح هذه الوثيقة بواقعية وشفافية تامة ما نستلمه منك، وكيف نستخدمه، وحقوقك الكاملة في التحكم بملفك.',
-                tocTitle: 'فهرس البنود',
-                reqTitle: 'هل ترغب بتعديل أو حذف ملفك؟',
-                reqDesc: 'يمكنك طلب نسخة من بياناتك أو حذف محادثتك وتقاريرك بالكامل في أي وقت عبر رسالة مباشرة.',
-                reqBtn: 'إرسال طلب خصوصية مباشر',
-                termsKicker: 'وثيقة ذات صلة', termsTitle: 'الشروط والأحكام', homeText: 'العودة إلى الموقع الرئيسي',
-                footerAbout: 'عن فيلورا',
-                footerBio: 'خدمات تنسيق طبي متخصصة لعلاج وجراحة العيون في بريطانيا، واستشارات كبار جراحي العيون البريطانيين، برعاية احترافية وسرّية تامة.',
-                footerLinks: 'روابط سريعة', fHome: 'الصفحة الرئيسية', fCenters: 'مراكز العيون في بريطانيا', fStudio: 'مكتب التنسيق الذكي', fTerms: 'الشروط والأحكام',
-                footerContact: 'التواصل المباشر', footerLoc: 'المملكة المتحدة • خدمة 24/7', footerPartners: 'الشراكات المؤسسية',
-                footerCopy: '© 2026 VELLORA UK Ophthalmic Concierge. جميع الحقوق محفوظة.',
-                fPriv: 'سياسة الخصوصية والسرية الطبية',
-                glance: [
-                    { icon: 'fa-solid fa-database', title: 'لا تخزين على الموقع', desc: 'موقعنا ثابت ولا يحفظ نموذجك في أي قاعدة بيانات؛ بياناتك تُرسل فقط عندما تضغط على زر الإرسال.' },
-                    { icon: 'fa-solid fa-user-doctor', title: 'فرز طبي بريطاني', desc: 'تُراجع التقارير حصراً لأغراض الفرز السريري وتحديد الاستشاري والمستشفى الأنسب في بريطانيا.' },
-                    { icon: 'fa-solid fa-ban', title: 'لا بيع ولا تسويق', desc: 'لا نبيع بياناتك ولا نشاركها مع أي جهة إعلانية أو وسطاء تجاريين تحت أي ظرف.' },
-                    { icon: 'fa-solid fa-trash-can', title: 'حق الحذف الفوري', desc: 'يمكنك طلب حذف ملفك وتقاريرك بالكامل في أي وقت برسالة واحدة عبر واتساب أو البريد.' }
-                ],
-                clauses: [
-                    {
-                        id: 's1', num: '01', tag: 'التعريف والنطاق', icon: 'fa-solid fa-building-shield',
-                        title: 'نطاق السياسة والجهة المسؤولة عن بياناتك',
-                        body: 'تنطبق هذه السياسة على جميع البيانات الشخصية والطبية التي تشاركها طوعاً مع منصة <strong>VELLORA UK Ophthalmic Concierge</strong> عبر موقعنا الإلكتروني أو عبر قنوات التواصل المباشرة (واتساب والبريد الإلكتروني) بهدف تنسيق العلاج والاستشارات الطبية في المملكة المتحدة.',
-                        bullets: [
-                            'تخضع إدارة الملفات الطبية لإشراف سريري مباشر بقيادة الدكتور مرهف الحموي وفق مبادئ السرية الطبية وحماية البيانات البريطانية (UK GDPR).',
-                            'نعمل كمنسّق طبي خاص نربطك باستشاريي العيون المسجّلين في المجلس الطبي العام البريطاني (GMC) ومراكز العيون الخاضعة لرقابة هيئة جودة الرعاية الصحية (CQC).'
-                        ]
-                    },
-                    {
-                        id: 's2', num: '02', tag: 'جمع البيانات', icon: 'fa-solid fa-file-medical',
-                        title: 'البيانات التي نستلمها منك فعلياً',
-                        body: 'نلتزم بمبدأ الحد الأدنى من البيانات؛ أي أننا لا نطلب إلا المعلومات الضرورية لفرز حالتك وتنظيم رحلتك العلاجية:',
-                        bullets: [
-                            '<strong>بيانات الهوية والتنسيق:</strong> الاسم الكامل، الجنسية أو بلد الإقامة، الإطار الزمني المفضّل للسفر، عدد المرافقين، وحالة التأشيرة البريطانية (أو الأهلية لـ UK ETA).',
-                            '<strong>المعلومات الطبية (بيانات فئة خاصة):</strong> التخصص الدقيق في طب وجراحة العيون، ملخص الحالة، والتقارير أو فحوصات العين (مثل تصوير الشبكية OCT، طبوغرافيا القرنية Pentacam، وفحص قاع العين) التي تختار إرسالها عبر واتساب بعد بدء المحادثة.',
-                            '<strong>خدمات الضيافة (اختيارية):</strong> تفضيلات استقبال المطار، المواصلات، المترجم الطبي، أو الإقامة الفندقية.'
-                        ],
-                        note: 'معلومة تقنية مهمة: تعبئة الحقول داخل صفحة الموقع لا تُرسل شيئاً تلقائياً ولا تُخزّن على أي خادم؛ لا تصلنا البيانات إلا بعد أن تضغط بنفسك على زر «إرسال الملف عبر واتساب» وتؤكد الإرسال داخل التطبيق.'
-                    },
-                    {
-                        id: 's3', num: '03', tag: 'الغرض من الاستخدام', icon: 'fa-solid fa-stethoscope',
-                        title: 'كيف نستخدم بياناتك وتقاريرك الطبية',
-                        body: 'تُستخدم بياناتك حصراً لتنفيذ طلبك العلاجي واللوجستي بدقة، وتشمل الاستخدامات:',
-                        bullets: [
-                            'إجراء الفرز الطبي الأولي لتحديد استشاري ومركز العيون البريطاني الأنسب لتشخيصك.',
-                            'حجز المواعيد الحضورية في بريطانيا أو تنسيق الاستشارات المرئية قبل السفر.',
-                            'استصدار خطاب القبول الطبي الرسمي من المستشفى البريطاني لدعم ملف التأشيرة الطبية عند الحاجة.',
-                            'ترتيب الخدمات اللوجستية التي طلبتها بنفسك (استقبال المطار، السائق الخاص، المترجم الطبي المعتمد، والإقامة).'
-                        ]
-                    },
-                    {
-                        id: 's4', num: '04', tag: 'مشاركة البيانات', icon: 'fa-solid fa-handshake-angle',
-                        title: 'متى ومع من نشارك بياناتك (مبدأ الحاجة المعرفية)',
-                        body: 'لا نشارك ملفك مع أي طرف ثالث إلا بالقدر الضروري جداً لتنفيذ الخدمة وبعد علمك وموافقتك:',
-                        bullets: [
-                            '<strong>مستشفيات واستشاريو العيون في بريطانيا:</strong> نرسل فحوصات وتقارير العين فقط إلى مركز العيون أو الاستشاري المعني بحالتك لإصدار الرأي المبدئي أو تأكيد الموعد.',
-                            '<strong>المترجم الطبي المرافق:</strong> يُزوّد بالحد اللازم من السياق الطبي لضمان دقة الترجمة أثناء الجلسات.',
-                            '<strong>مزودو الضيافة والمواصلات:</strong> يُزوّدون فقط بالبيانات اللوجستية (الاسم، موعد الوصول، الفندق) ولا يطّلعون مطلقاً على أي تفاصيل أو تقارير طبية.'
-                        ]
-                    },
-                    {
-                        id: 's5', num: '05', tag: 'الشفافية التقنية', icon: 'fa-solid fa-cookie-bite',
-                        title: 'ملفات الارتباط (Cookies) والتخزين المحلي',
-                        body: 'نحترم خصوصيتك الرقمية أثناء تصفح الموقع بقدر احترامنا لسرية ملفك الطبي:',
-                        bullets: [
-                            'لا يستخدم موقع VELLORA أي ملفات تتبّع إعلانية أو شبكات إعادة استهداف (Ad Trackers).',
-                            'يستخدم الموقع فقط خاصية التخزين المحلي في متصفحك (<code>localStorage</code>) لحفظ اختيارك للمظهر (الوضع العاجي أو الليلي) حتى لا تضطر لتغييره في كل زيارة.',
-                            'عند فتح محادثة واتساب، يخضع نقل الرسائل لتشفير واتساب التام بين الطرفين وسياسة الخصوصية الخاصة بتطبيق WhatsApp.'
-                        ]
-                    },
-                    {
-                        id: 's6', num: '06', tag: 'أمن المعلومات', icon: 'fa-solid fa-lock',
-                        title: 'حماية البيانات والسرية الطبية',
-                        body: 'نطبّق إجراءات عملية صارمة للحفاظ على سرية كل ملف يُعرض علينا:',
-                        bullets: [
-                            'قصر الاطلاع على التقارير الطبية على الفريق السريري المخوّل بإدارة حالتك فقط.',
-                            'عند عرض نماذج حالات في أرشيف الموقع لتوضيح آلية العمل، يتم تجريدها بالكامل من أي أسماء أو تواريخ أو تفاصيل قد تكشف هوية المريض.',
-                            'تُصدر الفواتير الطبية الرسمية مباشرة من المستشفى البريطاني باسم المريض لضمان الشفافية المالية والخصوصية.'
-                        ]
-                    },
-                    {
-                        id: 's7', num: '07', tag: 'الاحتفاظ بالبيانات', icon: 'fa-solid fa-clock-rotate-left',
-                        title: 'مدة الاحتفاظ بملفك الطبي',
-                        body: 'لا نحتفظ ببياناتك لأطول من الحاجة الفعلية:',
-                        bullets: [
-                            'نحتفظ بالمحادثات والتقارير طوال فترة التنسيق والرحلة العلاجية وفترة المتابعة ما بعد العلاج لضمان استمرارية الرعاية.',
-                            'إذا قررت عدم استكمال التنسيق، يمكنك طلب حذف ملفك وتقاريرك فوراً، ونلتزم بتنفيذ الحذف خلال مدة أقصاها 7 أيام عمل ما لم يوجد التزام قانوني يمنع ذلك.'
-                        ]
-                    },
-                    {
-                        id: 's8', num: '08', tag: 'حقوقك والتواصل', icon: 'fa-solid fa-scale-balanced',
-                        title: 'حقوقك الكاملة وقنوات التواصل المباشرة',
-                        body: 'بصفتك صاحب البيانات، يحق لك في أي وقت ممارسة الحقوق التالية دون أي رسوم:',
-                        bullets: [
-                            '<strong>حق الاطلاع والتصحيح:</strong> طلب نسخة من البيانات التي لدينا وتصحيح أي معلومة غير دقيقة.',
-                            '<strong>حق سحب الموافقة والحذف:</strong> إيقاف التنسيق وطلب مسح تقاريرك وبياناتك الشخصية بالكامل.',
-                            '<strong>التواصل المباشر لفريق الخصوصية:</strong> عبر البريد الإلكتروني <a href="mailto:Vellora.medtravel@gmail.com" class="font-en text-gold font-bold underline">Vellora.medtravel@gmail.com</a> أو مباشرة عبر واتساب على الرقم <span class="font-en font-bold text-main" dir="ltr">+963 930 888 475</span>.'
-                        ]
-                    }
-                ]
-            },
-            en: {
-                pageTitleTag: 'Privacy & Medical Confidentiality Policy | VELLORA Ophthalmology',
-                langBtn: 'عربي', hdrHome: 'Home', hdrWa: 'WhatsApp',
-                crumbHome: 'Home', crumbCurrent: 'Privacy & Medical Confidentiality',
-                updated: 'Last Updated: 27 November 2026',
-                heroKicker: 'Medical Confidentiality Charter • United Kingdom',
-                title: 'Privacy & Medical Confidentiality Policy',
-                lead: 'At <strong class="text-main font-semibold">VELLORA</strong>, we treat your personal details and medical reports with the same discretion upheld by Britain’s premier hospitals. This document explains transparently what we receive, how it is used, and your full rights over your file.',
-                tocTitle: 'Policy Contents',
-                reqTitle: 'Need to update or delete your file?',
-                reqDesc: 'You may request access to your records or complete erasure of your medical reports at any time.',
-                reqBtn: 'Send Direct Privacy Request',
-                termsKicker: 'Related Document', termsTitle: 'Terms & Conditions', homeText: 'Return to Main Website',
-                footerAbout: 'About VELLORA',
-                footerBio: 'Specialized UK ophthalmology concierge and senior eye surgeon coordination in Britain with complete discretion.',
-                footerLinks: 'Quick Links', fHome: 'Home Page', fCenters: 'UK Eye Centers', fStudio: 'Concierge Studio', fTerms: 'Terms & Conditions',
-                footerContact: 'Direct Contact', footerLoc: 'United Kingdom • 24/7 Service', footerPartners: 'Institutional Partnerships',
-                footerCopy: '© 2026 VELLORA UK Ophthalmic Concierge. All rights reserved.',
-                fPriv: 'Privacy & Confidentiality Policy',
-                glance: [
-                    { icon: 'fa-solid fa-database', title: 'Zero Server Storage', desc: 'Our static website never stores your form inputs; data is only sent when you tap Send via WhatsApp.' },
-                    { icon: 'fa-solid fa-user-doctor', title: 'UK Clinical Triage', desc: 'Reports are reviewed strictly to match your case with the optimal UK consultant and hospital.' },
-                    { icon: 'fa-solid fa-ban', title: 'Never Sold or Shared', desc: 'We never sell your data or share it with advertisers or commercial brokers under any circumstances.' },
-                    { icon: 'fa-solid fa-trash-can', title: 'Right to Immediate Erasure', desc: 'Request complete deletion of your conversation and medical reports at any time in one message.' }
-                ],
-                clauses: [
-                    {
-                        id: 's1', num: '01', tag: 'Scope & Controller', icon: 'fa-solid fa-building-shield',
-                        title: 'Policy Scope & Clinical Responsibility',
-                        body: 'This policy governs all personal and medical information you voluntarily share with <strong>VELLORA UK Ophthalmic Concierge</strong> via our website, WhatsApp, or email for coordinating medical care in the United Kingdom.',
-                        bullets: [
-                            'Medical dossier handling is overseen directly by Dr. Morhaf Al Hamwi in alignment with UK GDPR and strict medical confidentiality principles.',
-                            'We operate as a specialized ophthalmology concierge connecting you with GMC-registered ophthalmic consultants and CQC-regulated eye hospitals in Britain.'
-                        ]
-                    },
-                    {
-                        id: 's2', num: '02', tag: 'Data Collected', icon: 'fa-solid fa-file-medical',
-                        title: 'Information We Actually Receive',
-                        body: 'We follow strict data minimization and only request details necessary to triage your case and coordinate your trip:',
-                        bullets: [
-                            '<strong>Identity & Travel Details:</strong> Full name, nationality/country of residence, preferred travel window, companions, and UK Visa / UK ETA status.',
-                            '<strong>Medical Information (Special Category Data):</strong> Requested ophthalmic subspecialty, brief case notes, and any eye reports or scans (such as OCT retinal imaging, Pentacam corneal topography, and visual field tests) you choose to share via WhatsApp.',
-                            '<strong>Hospitality Preferences (Optional):</strong> Airport VIP meet, private chauffeur, certified medical interpreter, or accommodation requests.'
-                        ],
-                        note: 'Important technical note: Typing into our website form does not transmit or save data to any server. Information only reaches our team when you actively tap “Send via WhatsApp” and confirm sending in the app.'
-                    },
-                    {
-                        id: 's3', num: '03', tag: 'Purpose of Use', icon: 'fa-solid fa-stethoscope',
-                        title: 'How We Use Your Information',
-                        body: 'Your information is used solely to deliver your requested clinical and concierge coordination:',
-                        bullets: [
-                            'Conducting initial clinical triage to identify the most suitable UK ophthalmic consultant and eye center.',
-                            'Scheduling priority in-person UK appointments or pre-travel video consultations.',
-                            'Coordinating official UK Hospital Acceptance Letters to support Medical Visitor Visa applications when required.',
-                            'Arranging only the VIP travel, translation, and accommodation services you explicitly select.'
-                        ]
-                    },
-                    {
-                        id: 's4', num: '04', tag: 'Limited Sharing', icon: 'fa-solid fa-handshake-angle',
-                        title: 'Strict Need-to-Know Sharing',
-                        body: 'We never share your file with third parties except where strictly necessary to deliver your care and with your knowledge:',
-                        bullets: [
-                            '<strong>UK Eye Hospitals & Ophthalmic Consultants:</strong> Clinical eye reports are shared only with the designated treating eye hospital or consultant.',
-                            '<strong>Certified Medical Interpreter:</strong> Provided only with relevant clinical context to ensure accurate consultation translation.',
-                            '<strong>Hospitality & Chauffeur Partners:</strong> Receive only logistical details (name, arrival time, hotel) and never have access to medical reports.'
-                        ]
-                    },
-                    {
-                        id: 's5', num: '05', tag: 'Technical Transparency', icon: 'fa-solid fa-cookie-bite',
-                        title: 'Cookies & Local Browser Preferences',
-                        body: 'We respect your digital privacy as much as your medical confidentiality:',
-                        bullets: [
-                            'VELLORA’s website uses zero advertising cookies, behavioral trackers, or third-party ad pixels.',
-                            'We only use your browser’s <code>localStorage</code> to remember your visual theme preference (Ivory or Midnight).',
-                            'Messages sent via WhatsApp are protected by WhatsApp’s end-to-end encryption and governed by WhatsApp’s privacy policy.'
-                        ]
-                    },
-                    {
-                        id: 's6', num: '06', tag: 'Security', icon: 'fa-solid fa-lock',
-                        title: 'Information Security & Confidentiality',
-                        body: 'We enforce practical safeguards to protect every dossier entrusted to us:',
-                        bullets: [
-                            'Access to medical records is restricted strictly to authorized clinical coordination staff handling your case.',
-                            'Any case summaries shown on our website are completely anonymized with zero identifying names, dates, or personal details.',
-                            'Official treatment invoices are issued directly by the UK hospital in the patient’s name for complete financial clarity.'
-                        ]
-                    },
-                    {
-                        id: 's7', num: '07', tag: 'Retention', icon: 'fa-solid fa-clock-rotate-left',
-                        title: 'How Long We Retain Your File',
-                        body: 'We never retain personal or clinical records longer than necessary:',
-                        bullets: [
-                            'Records are kept during active coordination, treatment in the UK, and post-treatment follow-up to ensure continuity of care.',
-                            'If you decide not to proceed, you may request immediate deletion and we will erase your file within 7 working days unless legally required otherwise.'
-                        ]
-                    },
-                    {
-                        id: 's8', num: '08', tag: 'Your Rights', icon: 'fa-solid fa-scale-balanced',
-                        title: 'Your Data Rights & Direct Contact',
-                        body: 'You hold full control over your personal and medical data at no cost:',
-                        bullets: [
-                            '<strong>Access & Rectification:</strong> Request a copy of your records or ask us to correct any inaccurate detail.',
-                            '<strong>Withdrawal & Erasure:</strong> Withdraw consent and request permanent deletion of your file at any time.',
-                            '<strong>Direct Privacy Contact:</strong> Email <a href="mailto:Vellora.medtravel@gmail.com" class="font-en text-gold font-bold underline">Vellora.medtravel@gmail.com</a> or message our WhatsApp desk directly at <span class="font-en font-bold text-main" dir="ltr">+963 930 888 475</span>.'
-                        ]
-                    }
-                ]
-            }
-        };
-
-        function renderPage(lang) {
-            currentLang = lang === 'en' ? 'en' : 'ar';
-            document.documentElement.lang = currentLang;
-            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            var d = content[currentLang];
-
-            document.title = d.pageTitleTag;
-            setText('lang-btn-label', d.langBtn);
-            setText('hdr-home-label', d.hdrHome);
-            setText('hdr-wa-label', d.hdrWa);
-            setHref('hdr-logo-link', 'index.html?lang=' + currentLang);
-            setHref('hdr-home-btn', 'index.html?lang=' + currentLang);
-            setHref('crumb-home', 'index.html?lang=' + currentLang);
-            setText('crumb-home', d.crumbHome);
-            setText('crumb-current', d.crumbCurrent);
-            setText('updated-text', d.updated);
-            setText('hero-kicker', d.heroKicker);
-            setText('page-title', d.title);
-            setHTML('page-lead', d.lead);
-
-            // Glance 4 cards
-            setHTML('glance-grid', d.glance.map(function (g) {
-                return '<div class="arch-card p-5 space-y-2.5">' +
-                    '<div class="w-9 h-9 rounded-md bg-[var(--gold-soft)] border border-gold-line text-gold flex items-center justify-center">' +
-                        '<i class="' + g.icon + ' text-sm"></i>' +
-                    '</div>' +
-                    '<h3 class="text-sm font-bold text-main">' + g.title + '</h3>' +
-                    '<p class="text-xs text-secondary leading-relaxed">' + g.desc + '</p>' +
-                '</div>';
-            }).join(''));
-
-            // Sidebar & Mobile TOC
-            setText('toc-title', d.tocTitle);
-            setText('req-title', d.reqTitle); setText('req-desc', d.reqDesc); setText('req-btn', d.reqBtn);
-            setText('m-req-title', d.reqTitle); setText('m-req-desc', d.reqDesc); setText('m-req-btn', d.reqBtn);
-            setText('sidebar-terms-kicker', d.termsKicker); setText('sidebar-terms-title', d.termsTitle); setText('sidebar-home-text', d.homeText);
-            setText('m-terms-text', d.termsTitle); setText('m-home-text', d.hdrHome);
-            setHref('sidebar-terms-link', 'terms.html?lang=' + currentLang);
-            setHref('sidebar-home-link', 'index.html?lang=' + currentLang);
-            setHref('m-terms-link', 'terms.html?lang=' + currentLang);
-            setHref('m-home-link', 'index.html?lang=' + currentLang);
-
-            setHTML('toc-list', d.clauses.map(function (c, i) {
-                return '<a href="#' + c.id + '" data-clause="' + c.id + '" class="toc-link' + (i === 0 ? ' is-active' : '') + '">' +
-                    '<span class="toc-num">' + c.num + '</span>' +
-                    '<span class="truncate">' + c.title + '</span>' +
-                '</a>';
-            }).join(''));
-
-            setHTML('mobile-toc-track', d.clauses.map(function (c) {
-                return '<a href="#' + c.id + '" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-hairline text-[11px] font-bold text-secondary hover:border-gold-line hover:text-gold">' +
-                    '<span class="font-serif-en text-gold">' + c.num + '</span>' +
-                    '<span>' + c.tag + '</span>' +
-                '</a>';
-            }).join(''));
-
-            // 8 Clauses
-            setHTML('clauses-container', d.clauses.map(function (c) {
-                var bulletsHtml = c.bullets.map(function (b) {
-                    return '<li class="flex items-start gap-2.5 text-xs sm:text-sm text-secondary leading-relaxed">' +
-                        '<i class="fa-solid fa-check text-gold text-[10px] mt-1.5 shrink-0"></i>' +
-                        '<span>' + b + '</span>' +
-                    '</li>';
-                }).join('');
-                var noteHtml = c.note
-                    ? '<div class="mt-4 p-3.5 rounded-md bg-subtle border border-gold-line text-xs text-main leading-relaxed flex items-start gap-2.5">' +
-                          '<i class="fa-solid fa-circle-info text-gold mt-0.5 shrink-0"></i>' +
-                          '<span>' + c.note + '</span>' +
-                      '</div>'
-                    : '';
-                return '<article id="' + c.id + '" class="clause-card">' +
-                    '<div class="clause-header px-5 sm:px-6 py-4 flex items-center justify-between gap-3">' +
-                        '<div class="flex items-center gap-3 min-w-0">' +
-                            '<span class="w-9 h-9 rounded-md bg-[var(--gold-soft)] border border-gold-line text-gold flex items-center justify-center shrink-0">' +
-                                '<i class="' + c.icon + ' text-sm"></i>' +
-                            '</span>' +
-                            '<div class="min-w-0">' +
-                                '<span class="text-[10px] font-bold text-gold block">' + c.tag + '</span>' +
-                                '<h2 class="font-display text-lg sm:text-xl text-main leading-snug">' + c.title + '</h2>' +
-                            '</div>' +
-                        '</div>' +
-                        '<span class="font-serif-en text-2xl font-bold text-gold/80 shrink-0">' + c.num + '</span>' +
-                    '</div>' +
-                    '<div class="p-5 sm:p-6 space-y-3.5">' +
-                        '<p class="text-xs sm:text-sm text-secondary leading-relaxed">' + c.body + '</p>' +
-                        '<ul class="space-y-2.5">' + bulletsHtml + '</ul>' +
-                        noteHtml +
-                    '</div>' +
-                '</article>';
-            }).join(''));
-
-            // Footer
-            setText('footer-about-title', d.footerAbout);
-            setText('footer-bio', d.footerBio);
-            setText('footer-quick-links-title', d.footerLinks);
-            setText('footer-link-home', d.fHome); setHref('footer-link-home', 'index.html?lang=' + currentLang);
-            setText('footer-link-centers', d.fCenters); setHref('footer-link-centers', 'index.html?lang=' + currentLang + '#centers');
-            setText('footer-link-studio', d.fStudio); setHref('footer-link-studio', 'index.html?lang=' + currentLang + '#studio');
-            setText('footer-link-terms', d.fTerms); setHref('footer-link-terms', 'terms.html?lang=' + currentLang);
-            setText('footer-contact-title', d.footerContact);
-            setText('footer-location', d.footerLoc);
-            setText('footer-partners-link', d.footerPartners);
-            setText('footer-copyright', d.footerCopy);
-            setText('footer-privacy', d.fPriv); setHref('footer-privacy', 'privacy.html?lang=' + currentLang);
-            setText('footer-terms', d.fTerms); setHref('footer-terms', 'terms.html?lang=' + currentLang);
-            setHref('ftr-logo-link', 'index.html?lang=' + currentLang);
-
-            applyTheme(currentTheme);
-            initTocSpy();
-        }
-
-        function toggleLanguage() { renderPage(currentLang === 'ar' ? 'en' : 'ar'); }
-
-        let tocObserver = null;
-        function initTocSpy() {
-            if (tocObserver) tocObserver.disconnect();
-            var links = Array.prototype.slice.call(document.querySelectorAll('#toc-list .toc-link'));
-            if (!links.length || !('IntersectionObserver' in window)) return;
-            tocObserver = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        var id = entry.target.id;
-                        links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-clause') === id); });
-                    }
-                });
-            }, { rootMargin: '-22% 0px -65% 0px', threshold: 0.01 });
-            document.querySelectorAll('.clause-card').forEach(function (el) { tocObserver.observe(el); });
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            var qLang = null;
-            try { qLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-            renderPage(qLang === 'en' ? 'en' : 'ar');
-        });
-    </script>
 </body>
 </html>
